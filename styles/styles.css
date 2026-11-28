@@ -1,6 +1,6 @@
 /* ======================================
-   WMS INTELLIGENCE - TP 4
-   CSS GRID Y MEDIA QUERIES
+   WMS INTELLIGENCE - TP 5
+   BOOTSTRAP Y ESTADOS INTERACTIVOS
    ====================================== */
 
 /* 01. FUENTE EXTERNA */
@@ -68,17 +68,16 @@ p {
 }
 
 /* 06. HEADER Y NAVEGACION */
+
+/* Encabezado principal */
+
 .encabezado-principal {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.5rem;
   padding: 1.25rem 2rem;
   background-color: var(--color-superficie);
   border-bottom: 1px solid var(--color-borde);
 }
+
+/* Logo */
 
 .encabezado-principal img {
   display: block;
@@ -87,24 +86,43 @@ p {
   height: auto;
 }
 
-.menu-principal {
+/* Navbar de Bootstrap */
+
+.encabezado-principal .navbar {
   width: 100%;
+  padding: 0;
+  background-color: var(--color-superficie);
 }
 
-.menu-principal ul {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+.navbar .navbar-brand {
+  margin: 0;
+  padding: 0;
+}
+
+.navbar .container-fluid {
+  padding: 0;
+}
+
+.navbar .navbar-nav {
   gap: 1.5rem;
-  list-style: none;
 }
 
-.menu-principal a {
+/* Enlaces de navegación */
+
+.navbar .nav-link {
   color: var(--color-enlace);
-  text-decoration: none;
   font-size: 1rem;
   font-weight: 500;
+}
+
+.navbar .nav-link.active {
+  color: var(--color-acento);
+}
+
+/* Menu hamburguesa */
+
+.navbar .navbar-toggler {
+  border: 1px solid var(--color-borde);
 }
 
 /* 07. CONTENIDO PRINCIPAL */
@@ -435,19 +453,6 @@ p {
     grid-template-areas:
       "titulo titulo titulo"
       "inventario preparacion despachos";
-  }
-
-  .encabezado-principal {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-
-  .menu-principal {
-    width: auto;
-  }
-
-  .menu-principal ul {
-    justify-content: flex-end;
   }
 
   /* Recuperar el ancho completo de las imágenes */
