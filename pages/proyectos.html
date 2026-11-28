@@ -104,13 +104,14 @@
               almacenada, conocer las existencias disponibles y administrar las
               ubicaciones dentro del depósito.
             </p>
-            <h4>Principales funcionalidades</h4>
-            <ul>
-              <li>Consulta de existencias.</li>
-              <li>Control de ubicaciones.</li>
-              <li>Registro de movimientos de stock.</li>
-              <li>Seguimiento de inventarios.</li>
-            </ul>
+            <button
+              type="button"
+              class="btn btn-primary boton-funcionalidades"
+              data-bs-toggle="modal"
+              data-bs-target="#modalInventario"
+            >
+              Ver funcionalidades
+            </button>
           </article>
 
           <article class="tarjeta-preparacion">
@@ -131,13 +132,14 @@
               realizar el seguimiento de las preparaciones y mejorar el control
               de los pedidos durante su procesamiento.
             </p>
-            <h4>Principales funcionalidades</h4>
-            <ul>
-              <li>Organización de tareas de picking.</li>
-              <li>Seguimiento de preparaciones.</li>
-              <li>Control de estados de pedidos.</li>
-              <li>Verificación de mercadería preparada.</li>
-            </ul>
+            <button
+              type="button"
+              class="btn btn-primary boton-funcionalidades"
+              data-bs-toggle="modal"
+              data-bs-target="#modalPreparacion"
+            >
+              Ver funcionalidades
+            </button>
           </article>
 
           <article class="tarjeta-despachos">
@@ -158,17 +160,73 @@
               cargas y mejorar la coordinación de los despachos desde el
               depósito.
             </p>
-            <h4>Principales funcionalidades</h4>
-            <ul>
-              <li>Organización de pedidos por destino.</li>
-              <li>Planificación de entregas.</li>
-              <li>Control de pedidos listos para despacho.</li>
-              <li>Seguimiento de cargas.</li>
-            </ul>
+            <button
+              type="button"
+              class="btn btn-primary boton-funcionalidades"
+              data-bs-toggle="modal"
+              data-bs-target="#modalDespachos"
+            >
+              Ver funcionalidades
+            </button>
           </article>
         </section>
       </div>
     </main>
+
+    <!-- Modal de Gestión de Inventario -->
+
+    <div
+      class="modal fade modal-proyecto"
+      id="modalInventario"
+      tabindex="-1"
+      aria-labelledby="tituloModalInventario"
+      aria-hidden="true"
+      data-bs-theme="dark"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <!-- Encabezado del modal -->
+
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="tituloModalInventario">
+              Gestión de Inventario
+            </h2>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+
+          <!-- Contenido del modal -->
+
+          <div class="modal-body">
+            <h3>Principales funcionalidades</h3>
+
+            <ul>
+              <li>Consulta de existencias.</li>
+              <li>Control de ubicaciones.</li>
+              <li>Registro de movimientos de stock.</li>
+              <li>Seguimiento de inventarios.</li>
+            </ul>
+          </div>
+
+          <!-- Pie del modal -->
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <footer class="footer-principal">
       <!-- Mapa a la izquierda -->
@@ -218,6 +276,116 @@
           </a>
         </li>
       </ul>
+
+      <!-- Modal de Preparación de Pedidos -->
+
+      <div
+        class="modal fade modal-proyecto"
+        id="modalPreparacion"
+        tabindex="-1"
+        aria-labelledby="tituloModalPreparacion"
+        aria-hidden="true"
+        data-bs-theme="dark"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <!-- Encabezado del modal -->
+
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="tituloModalPreparacion">
+                Preparación de Pedidos
+              </h2>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"
+              ></button>
+            </div>
+
+            <!-- Contenido del modal -->
+
+            <div class="modal-body">
+              <h3>Principales funcionalidades</h3>
+
+              <ul>
+                <li>Organización de tareas de picking.</li>
+                <li>Seguimiento de preparaciones.</li>
+                <li>Control de estados de pedidos.</li>
+                <li>Verificación de mercadería preparada.</li>
+              </ul>
+            </div>
+
+            <!-- Pie del modal -->
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal de Planificación de Despachos -->
+
+      <div
+        class="modal fade modal-proyecto"
+        id="modalDespachos"
+        tabindex="-1"
+        aria-labelledby="tituloModalDespachos"
+        aria-hidden="true"
+        data-bs-theme="dark"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <!-- Encabezado del modal -->
+
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="tituloModalDespachos">
+                Planificación de Despachos
+              </h2>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"
+              ></button>
+            </div>
+
+            <!-- Contenido del modal -->
+
+            <div class="modal-body">
+              <h3>Principales funcionalidades</h3>
+
+              <ul>
+                <li>Organización de pedidos por destino.</li>
+                <li>Planificación de entregas.</li>
+                <li>Control de pedidos listos para despacho.</li>
+                <li>Seguimiento de cargas.</li>
+              </ul>
+            </div>
+
+            <!-- Pie del modal -->
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </footer>
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
