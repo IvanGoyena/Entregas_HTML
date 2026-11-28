@@ -113,16 +113,67 @@ p {
   color: var(--color-enlace);
   font-size: 1rem;
   font-weight: 500;
+  border-radius: 0.35rem;
+
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.15s ease;
 }
+
+/* Página seleccionada */
 
 .navbar .nav-link.active {
   color: var(--color-acento);
 }
 
-/* Menu hamburguesa */
+/* Cursor sobre el enlace */
+
+.navbar .nav-link:hover {
+  color: var(--color-acento);
+  background-color: var(--color-tarjeta);
+}
+
+/* Enlace con foco */
+
+.navbar .nav-link:focus {
+  color: var(--color-acento);
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* Enlace presionado */
+
+.navbar .nav-link:active {
+  color: var(--color-acento);
+  transform: scale(0.95);
+}
+
+/* Menú hamburguesa */
 
 .navbar .navbar-toggler {
   border: 1px solid var(--color-borde);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease;
+}
+
+.navbar .navbar-toggler:hover {
+  background-color: var(--color-tarjeta);
+  border-color: var(--color-acento);
+}
+
+.navbar .navbar-toggler:focus {
+  border-color: var(--color-acento);
+  box-shadow: none;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.navbar .navbar-toggler:active {
+  transform: scale(0.95);
 }
 
 /* 07. CONTENIDO PRINCIPAL */
@@ -256,6 +307,35 @@ p {
   background-color: rgba(7, 24, 39, 0.8);
   background-size: 55%;
   border-radius: 50%;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Cursor sobre las flechas */
+
+.seccion-galeria .carousel-control-prev:hover .carousel-control-prev-icon,
+.seccion-galeria .carousel-control-next:hover .carousel-control-next-icon {
+  background-color: var(--color-tarjeta);
+  transform: scale(1.15);
+  box-shadow: 0 0 12px var(--color-acento);
+}
+
+/* Flechas con foco */
+
+.seccion-galeria .carousel-control-prev:focus .carousel-control-prev-icon,
+.seccion-galeria .carousel-control-next:focus .carousel-control-next-icon {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Flechas presionadas */
+
+.seccion-galeria .carousel-control-prev:active .carousel-control-prev-icon,
+.seccion-galeria .carousel-control-next:active .carousel-control-next-icon {
+  transform: scale(0.9);
 }
 
 /* Indicadores del Carousel */
@@ -266,6 +346,30 @@ p {
 
 .seccion-galeria .carousel-indicators button {
   background-color: var(--color-acento);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.2s ease;
+}
+
+/* Cursor sobre el indicador */
+
+.seccion-galeria .carousel-indicators button:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Indicador con foco */
+
+.seccion-galeria .carousel-indicators button:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* Indicador presionado */
+
+.seccion-galeria .carousel-indicators button:active {
+  transform: scale(0.9);
 }
 
 /* Botones de funcionalidades */
@@ -279,6 +383,41 @@ p {
   border: 1px solid var(--color-acento);
   border-radius: 0.5rem;
   font-weight: 600;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Cursor sobre el botón */
+
+.btn.boton-funcionalidades:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+}
+
+/* Botón con foco */
+
+.btn.boton-funcionalidades:focus {
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+  box-shadow: none;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Botón presionado */
+
+.btn.boton-funcionalidades:active {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+  transform: scale(0.97);
 }
 
 /* Ventanas modales */
@@ -315,6 +454,85 @@ p {
 
 .modal-proyecto .modal-body li {
   margin-bottom: 0.75rem;
+}
+
+/* Botón de cierre del modal */
+
+.modal-proyecto .btn-secondary {
+  background-color: var(--color-tarjeta);
+  color: var(--color-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.5rem;
+  font-weight: 500;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease;
+}
+
+/* Cursor sobre el botón */
+
+.modal-proyecto .btn-secondary:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+}
+
+/* Botón con foco */
+
+.modal-proyecto .btn-secondary:focus {
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+  box-shadow: none;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Botón presionado */
+
+.modal-proyecto .btn-secondary:active {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+  transform: scale(0.95);
+}
+
+/* Icono de cierre del modal */
+
+.modal-proyecto .btn-close {
+  opacity: 0.7;
+  border-radius: 0.35rem;
+
+  transition:
+    opacity 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+/* Cursor sobre el icono */
+
+.modal-proyecto .btn-close:hover {
+  opacity: 1;
+  background-color: var(--color-tarjeta);
+  transform: scale(1.15);
+}
+
+/* Icono con foco */
+
+.modal-proyecto .btn-close:focus {
+  opacity: 1;
+  box-shadow: none;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Icono presionado */
+
+.modal-proyecto .btn-close:active {
+  transform: scale(0.9);
 }
 
 /* 09. TARJETAS Y SECCIONES DE SOLUCIONES */
@@ -380,6 +598,26 @@ p {
   border: 1px solid var(--color-borde);
   border-radius: 0.65rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Cursor sobre la tarjeta */
+
+.seccion-soluciones article:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-acento);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Tarjeta con un elemento interno enfocado */
+
+.seccion-soluciones article:focus-within {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 12px rgba(48, 221, 208, 0.15);
 }
 
 /* Títulos de las tarjetas */
@@ -460,6 +698,43 @@ p {
   gap: 1rem;
   flex-wrap: wrap;
   list-style: none;
+}
+
+/* Interacción de los enlaces de redes sociales */
+
+.footer-principal ul a {
+  display: inline-flex;
+  border-radius: 0.5rem;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Bordes de los iconos */
+
+.footer-principal ul a img {
+  border-radius: 0.5rem;
+}
+
+/* Cursor sobre el icono */
+
+.footer-principal ul a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 12px rgba(48, 221, 208, 0.4);
+}
+
+/* Enlace con foco */
+
+.footer-principal ul a:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Enlace presionado */
+
+.footer-principal ul a:active {
+  transform: scale(0.9);
 }
 
 /* 11. GRID RESPONSIVE - PAGINAS SECUNDARIAS */
