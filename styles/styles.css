@@ -797,6 +797,7 @@ p {
   grid-template-areas:
     "titulo-principal"
     "presentacion"
+    "formulario"
     "medios"
     "tecnologia";
 }
@@ -866,8 +867,14 @@ p {
 }
 
 .grilla-metodologia {
-  padding-left: 1.5rem;
+  padding-left: 0;
   margin-bottom: 0;
+  list-style-position: inside;
+}
+
+.grilla-metodologia li::marker {
+  color: var(--color-acento);
+  font-weight: 600;
 }
 
 .grilla-valores article,
@@ -931,10 +938,6 @@ p {
   margin-bottom: 0;
 }
 
-.tabla-planes thead th {
-  color: var(--color-acento);
-}
-
 /* Encabezados de la tabla comparativa */
 
 .tabla-planes thead th {
@@ -965,11 +968,151 @@ p {
   color: var(--color-secundario);
 }
 
+/* Contacto: formulario de consultas */
+.pagina-contacto > .seccion-formulario {
+  grid-area: formulario;
+  min-width: 0;
+}
+
+.formulario-contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.formulario-contacto .campo-completo {
+  grid-column: 1 / -1;
+}
+
+.formulario-contacto .form-label {
+  color: var(--color-principal);
+  font-weight: 500;
+}
+
+.formulario-contacto .form-control,
+.formulario-contacto .form-select {
+  background-color: var(--color-fondo);
+  color: var(--color-principal);
+  border-color: var(--color-borde);
+  color-scheme: dark;
+}
+
+.formulario-contacto .form-control:focus,
+.formulario-contacto .form-select:focus {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 0.2rem rgba(48, 221, 208, 0.2);
+}
+
+.formulario-contacto textarea {
+  resize: vertical;
+}
+
+.formulario-contacto .nota-formulario {
+  color: var(--color-secundario);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.acciones-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.formulario-contacto .btn {
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--color-acento);
+  color: var(--color-acento);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.formulario-contacto .boton-validar,
+.formulario-contacto .btn:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+.formulario-contacto .btn:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.formulario-contacto .btn:active {
+  transform: scale(0.97);
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+/* Navegación comercial de Inicio y Proyectos */
+.contenido-inicio.pagina-grid.pagina-proyectos {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "soluciones"
+    "comercial";
+}
+
+.pagina-proyectos > .seccion-comercial {
+  grid-area: comercial;
+  min-width: 0;
+}
+
+.acciones-comerciales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.acciones-comerciales .boton-comercial {
+  flex: 1 1 100%;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border: 1px solid var(--color-acento);
+  font-weight: 600;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.acciones-comerciales .boton-comercial-secundario,
+.acciones-comerciales .boton-comercial:hover {
+  background-color: transparent;
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+.acciones-comerciales .boton-comercial-secundario:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+.acciones-comerciales .boton-comercial:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.acciones-comerciales .boton-comercial:active {
+  transform: scale(0.97);
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
 /* 12. MEDIA QUERIES */
 
 /* MEDIA QUERY - TABLET */
 
 @media (min-width: 768px) {
+  .acciones-comerciales .boton-comercial {
+    flex: 0 1 auto;
+  }
+
+  .formulario-contacto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .grilla-valores {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
