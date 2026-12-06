@@ -760,12 +760,13 @@ p {
   display: grid;
 }
 
-/* Servicios conserva el mapa general de tres bloques. */
+/* Servicios: presentación, planes y comparador. */
 .contenido-inicio.pagina-servicios {
   grid-template-areas:
     "titulo-principal"
     "presentacion"
-    "soluciones";
+    "soluciones"
+    "comparador";
 }
 
 .pagina-servicios > .seccion-soluciones {
@@ -778,7 +779,9 @@ p {
     "titulo-principal"
     "presentacion"
     "mision"
-    "vision";
+    "vision"
+    "valores"
+    "metodologia";
 }
 
 .pagina-sobre-mi > .seccion-soluciones {
@@ -846,11 +849,135 @@ p {
   grid-area: professional;
 }
 
+/* Sobre el proyecto: valores y metodología */
+.pagina-sobre-mi > .seccion-valores {
+  grid-area: valores;
+}
+
+.pagina-sobre-mi > .seccion-metodologia {
+  grid-area: metodologia;
+}
+
+.grilla-valores,
+.grilla-metodologia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.grilla-metodologia {
+  padding-left: 1.5rem;
+  margin-bottom: 0;
+}
+
+.grilla-valores article,
+.grilla-metodologia li {
+  min-width: 0;
+  padding: 1rem;
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.65rem;
+}
+
+.grilla-valores h3,
+.grilla-metodologia h3 {
+  color: var(--color-acento);
+}
+
+.grilla-valores p,
+.grilla-metodologia p {
+  margin-bottom: 0;
+}
+
+/* Servicios: botones de consulta y tabla comparativa */
+.pagina-servicios > .seccion-comparador {
+  grid-area: comparador;
+  min-width: 0;
+}
+
+.pagina-servicios .boton-consulta {
+  margin-top: auto;
+  color: var(--color-acento);
+  border: 1px solid var(--color-acento);
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.15s ease;
+}
+
+.pagina-servicios .boton-consulta:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+.pagina-servicios .boton-consulta:focus,
+.seccion-comparador .table-responsive:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.pagina-servicios .boton-consulta:active {
+  transform: scale(0.97);
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+}
+
+.tabla-planes {
+  --bs-table-bg: var(--color-tarjeta);
+  --bs-table-color: var(--color-principal);
+  --bs-table-border-color: var(--color-borde);
+  min-width: 36rem;
+  margin-bottom: 0;
+}
+
+.tabla-planes thead th {
+  color: var(--color-acento);
+}
+
+/* Encabezados de la tabla comparativa */
+
+.tabla-planes thead th {
+  color: var(--color-acento);
+}
+
+.tabla-planes thead th:not(:first-child) {
+  text-align: center;
+}
+
+/* Funcionalidades incluidas */
+
+.tabla-planes tbody td {
+  color: var(--color-acento);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Funcionalidades no incluidas */
+
+.tabla-planes .no-incluido {
+  color: var(--color-secundario);
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.tabla-planes caption {
+  color: var(--color-secundario);
+}
+
 /* 12. MEDIA QUERIES */
 
 /* MEDIA QUERY - TABLET */
 
 @media (min-width: 768px) {
+  .grilla-valores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grilla-metodologia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .contenido-inicio.pagina-grid .seccion-soluciones {
     grid-template-columns: repeat(2, minmax(16rem, 1fr));
 
@@ -881,6 +1008,10 @@ p {
 /* MEDIA QUERY - ESCRITORIO */
 
 @media (min-width: 1024px) {
+  .grilla-metodologia {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .contenido-inicio.pagina-grid .seccion-soluciones {
     grid-template-columns: repeat(3, minmax(16rem, 1fr));
 
