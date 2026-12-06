@@ -87,6 +87,47 @@
           </p>
         </section>
 
+        <section class="seccion-formulario">
+          <h2>Contanos sobre tu operación</h2>
+          <p>Completá los campos para preparar una consulta sobre nuestros servicios.</p>
+          <form class="formulario-contacto" action="./contacto.html" method="get">
+            <div>
+              <label class="form-label" for="nombre">Nombre y apellido *</label>
+              <input class="form-control" id="nombre" type="text" autocomplete="name" required />
+            </div>
+            <div>
+              <label class="form-label" for="empresa">Empresa *</label>
+              <input class="form-control" id="empresa" type="text" autocomplete="organization" required />
+            </div>
+            <div>
+              <label class="form-label" for="correo">Correo electrónico *</label>
+              <input class="form-control" id="correo" type="email" autocomplete="email" required />
+            </div>
+            <div>
+              <label class="form-label" for="motivo">Motivo de consulta *</label>
+              <select class="form-select" id="motivo" required>
+                <option value="" selected disabled>Seleccioná una opción</option>
+                <option>Plan Essential</option>
+                <option>Plan Advanced</option>
+                <option>Plan Professional</option>
+                <option>Consulta general</option>
+              </select>
+            </div>
+            <div class="campo-completo">
+              <label class="form-label" for="mensaje">Mensaje *</label>
+              <textarea class="form-control" id="mensaje" rows="5" required></textarea>
+            </div>
+            <p class="campo-completo nota-formulario">
+              * Campos obligatorios. Formulario de demostración académica:
+              no envía ni almacena los datos ingresados. Al validar, la página se recarga.
+            </p>
+            <div class="campo-completo acciones-formulario">
+              <button class="btn boton-validar" type="submit">Validar consulta</button>
+              <button class="btn boton-limpiar" type="reset">Limpiar campos</button>
+            </div>
+          </form>
+        </section>
+
         <section class="seccion-soluciones">
           <article>
             <h2>Medios de contacto</h2>
