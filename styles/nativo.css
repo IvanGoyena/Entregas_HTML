@@ -1,0 +1,1203 @@
+/* ======================================
+   WMS INTELLIGENCE - TP 5
+   BOOTSTRAP Y ESTADOS INTERACTIVOS
+   ====================================== */
+
+/* 01. FUENTE EXTERNA */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* 02. RESET GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 03. COLORES */
+:root {
+  --color-fondo: #071827;
+  --color-superficie: #102b40;
+  --color-tarjeta: #16364d;
+  --color-principal: #ffffff;
+  --color-secundario: #b6ccdd;
+  --color-acento: #30ddd0;
+  --color-borde: #24465b;
+  --color-enlace: #a4d7ff;
+}
+
+/* 04. ESTILOS GENERALES */
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-principal);
+  font-family: "Inter", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* Configuración general de imágenes */
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 05. TITULOS Y PARRAFOS */
+h1 {
+  font-size: clamp(1.5rem, calc(1rem + 2vw), 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-acento);
+}
+
+h2 {
+  font-size: clamp(1.25rem, calc(1rem + 1vw), 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-secundario);
+}
+
+/* 06. HEADER Y NAVEGACION */
+
+/* Encabezado principal */
+
+.encabezado-principal {
+  padding: 1rem clamp(0.75rem, 3vw, 2rem);
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* Logo */
+
+.encabezado-principal img {
+  display: block;
+  width: clamp(8rem, 16vw, 11.25rem);
+  max-width: 100%;
+  height: auto;
+}
+
+/* Navbar de Bootstrap */
+
+.encabezado-principal .navbar {
+  width: 100%;
+  padding: 0;
+  background-color: var(--color-superficie);
+}
+
+.navbar .navbar-brand {
+  margin: 0;
+  padding: 0;
+}
+
+.navbar .container-fluid {
+  padding: 0;
+}
+
+.navbar .navbar-nav {
+  gap: clamp(0.25rem, 1.2vw, 1.5rem);
+}
+
+/* Enlaces de navegación */
+
+.navbar .nav-link {
+  color: var(--color-enlace);
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.35rem;
+
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.15s ease;
+}
+
+/* Página seleccionada */
+
+.navbar .nav-link.active {
+  color: var(--color-acento);
+}
+
+/* Cursor sobre el enlace */
+
+.navbar .nav-link:hover {
+  color: var(--color-acento);
+  background-color: var(--color-tarjeta);
+}
+
+/* Enlace con foco */
+
+.navbar .nav-link:focus {
+  color: var(--color-acento);
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* Enlace presionado */
+
+.navbar .nav-link:active {
+  color: var(--color-acento);
+  transform: scale(0.95);
+}
+
+/* Menú hamburguesa */
+
+.navbar .navbar-toggler {
+  border: 1px solid var(--color-borde);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease;
+}
+
+.navbar .navbar-toggler:hover {
+  background-color: var(--color-tarjeta);
+  border-color: var(--color-acento);
+}
+
+.navbar .navbar-toggler:focus {
+  border-color: var(--color-acento);
+  box-shadow: none;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.navbar .navbar-toggler:active {
+  transform: scale(0.95);
+}
+
+/* 07. CONTENIDO PRINCIPAL */
+.contenido-inicio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* Grilla principal de Inicio y Proyectos */
+
+.contenido-inicio.pagina-grid {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "soluciones";
+}
+
+/* Asignación de áreas */
+
+.pagina-grid > h1 {
+  grid-area: titulo-principal;
+}
+
+.pagina-grid > .seccion-presentacion {
+  grid-area: presentacion;
+}
+
+.pagina-grid > .seccion-soluciones {
+  grid-area: soluciones;
+}
+
+/* Grilla específica de la página de Inicio */
+
+.contenido-inicio.pagina-grid.pagina-inicio {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "galeria"
+    "soluciones";
+}
+
+.pagina-inicio > .seccion-galeria {
+  grid-area: galeria;
+  min-width: 0;
+}
+/* 08. SECCIONES PRINCIPALES */
+.contenido-inicio section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.75rem;
+}
+
+/* Imagen de Contacto: ancho completo, sin recorte. */
+.pagina-contacto .seccion-tecnologia img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Galería de Bootstrap */
+
+.seccion-galeria > h2 {
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.seccion-galeria .carousel {
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: 0.75rem;
+}
+
+/* Imágenes del Carousel */
+
+.seccion-galeria .carousel-item img {
+  width: 100%;
+  height: clamp(18rem, 40vw, 36rem);
+  object-fit: cover;
+}
+
+/* Textos del Carousel */
+
+.seccion-galeria .carousel-caption {
+  background-color: rgba(7, 24, 39, 0.9);
+  left: 12%;
+  right: 12%;
+  bottom: 2.75rem;
+  padding: clamp(0.65rem, 1.5vw, 1rem);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.seccion-galeria .carousel-caption h3 {
+  color: var(--color-acento);
+  font-size: clamp(1rem, 2vw, 1.75rem);
+  text-align: center;
+  margin-bottom: 0.35rem;
+}
+
+.seccion-galeria .carousel-caption p {
+  color: var(--color-principal);
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  text-align: center;
+  line-height: 1.4;
+  margin-bottom: 0;
+}
+
+/* Controles del Carousel */
+
+.seccion-galeria .carousel-control-prev,
+.seccion-galeria .carousel-control-next {
+  width: 12%;
+  opacity: 1;
+}
+
+.seccion-galeria .carousel-control-prev-icon,
+.seccion-galeria .carousel-control-next-icon {
+  width: 2rem;
+  height: 2rem;
+  background-color: rgba(7, 24, 39, 0.8);
+  background-size: 55%;
+  border-radius: 50%;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Cursor sobre las flechas */
+
+.seccion-galeria .carousel-control-prev:hover .carousel-control-prev-icon,
+.seccion-galeria .carousel-control-next:hover .carousel-control-next-icon {
+  background-color: var(--color-tarjeta);
+  transform: scale(1.15);
+  box-shadow: 0 0 12px var(--color-acento);
+}
+
+/* Flechas con foco */
+
+.seccion-galeria .carousel-control-prev:focus .carousel-control-prev-icon,
+.seccion-galeria .carousel-control-next:focus .carousel-control-next-icon {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Flechas presionadas */
+
+.seccion-galeria .carousel-control-prev:active .carousel-control-prev-icon,
+.seccion-galeria .carousel-control-next:active .carousel-control-next-icon {
+  transform: scale(0.9);
+}
+
+/* Indicadores del Carousel */
+
+.seccion-galeria .carousel-indicators {
+  margin-bottom: 0.65rem;
+}
+
+.seccion-galeria .carousel-indicators button {
+  background-color: var(--color-acento);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.2s ease;
+}
+
+/* Cursor sobre el indicador */
+
+.seccion-galeria .carousel-indicators button:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Indicador con foco */
+
+.seccion-galeria .carousel-indicators button:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* Indicador presionado */
+
+.seccion-galeria .carousel-indicators button:active {
+  transform: scale(0.9);
+}
+
+/* Botones de funcionalidades */
+
+.boton-funcionalidades {
+  width: 100%;
+  margin-top: auto;
+  padding: 0.75rem 1rem;
+  background-color: transparent;
+  color: var(--color-acento);
+  border: 1px solid var(--color-acento);
+  border-radius: 0.5rem;
+  font-weight: 600;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Cursor sobre el botón */
+
+.btn.boton-funcionalidades:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+}
+
+/* Botón con foco */
+
+.btn.boton-funcionalidades:focus {
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+  box-shadow: none;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Botón presionado */
+
+.btn.boton-funcionalidades:active {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+  transform: scale(0.97);
+}
+
+/* Ventanas modales */
+
+.modal-proyecto .modal-content {
+  background-color: var(--color-superficie);
+  color: var(--color-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.75rem;
+}
+
+.modal-proyecto .modal-header,
+.modal-proyecto .modal-footer {
+  border-color: var(--color-borde);
+  padding: 1.25rem;
+}
+
+.modal-proyecto .modal-title {
+  color: var(--color-acento);
+}
+
+.modal-proyecto .modal-body {
+  padding: 1.5rem;
+}
+
+.modal-proyecto .modal-body h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-proyecto .modal-body ul {
+  padding-left: 1.5rem;
+}
+
+.modal-proyecto .modal-body li {
+  margin-bottom: 0.75rem;
+}
+
+/* Botón de cierre del modal */
+
+.modal-proyecto .btn-secondary {
+  background-color: var(--color-tarjeta);
+  color: var(--color-principal);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.5rem;
+  font-weight: 500;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease;
+}
+
+/* Cursor sobre el botón */
+
+.modal-proyecto .btn-secondary:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+}
+
+/* Botón con foco */
+
+.modal-proyecto .btn-secondary:focus {
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+  box-shadow: none;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Botón presionado */
+
+.modal-proyecto .btn-secondary:active {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+  transform: scale(0.95);
+}
+
+/* Icono de cierre del modal */
+
+.modal-proyecto .btn-close {
+  opacity: 0.7;
+  border-radius: 0.35rem;
+
+  transition:
+    opacity 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+/* Cursor sobre el icono */
+
+.modal-proyecto .btn-close:hover {
+  opacity: 1;
+  background-color: var(--color-tarjeta);
+  transform: scale(1.15);
+}
+
+/* Icono con foco */
+
+.modal-proyecto .btn-close:focus {
+  opacity: 1;
+  box-shadow: none;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Icono presionado */
+
+.modal-proyecto .btn-close:active {
+  transform: scale(0.9);
+}
+
+/* 09. TARJETAS Y SECCIONES DE SOLUCIONES */
+
+/* Base flexible para las otras paginas del sitio.
+   Permite que una tarjeta ocupe todo el ancho y que tres tarjetas
+   se distribuyan segun el espacio disponible. */
+.contenido-inicio .seccion-soluciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+/* Solo Inicio y Proyectos usan las cuatro areas nombradas. */
+.contenido-inicio.pagina-grid .seccion-soluciones {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "titulo"
+    "inventario"
+    "preparacion"
+    "despachos";
+}
+
+/* Las paginas secundarias siguen usando Flexbox para sus tarjetas. */
+.contenido-inicio:not(.pagina-grid) .seccion-soluciones > article {
+  flex: 1 1 16rem;
+}
+
+/* Titulo de la seccion */
+
+.seccion-soluciones h2 {
+  width: 100%;
+}
+
+.contenido-inicio.pagina-grid .seccion-soluciones > h2 {
+  grid-area: titulo;
+}
+
+/* Áreas de las tarjetas */
+
+.seccion-soluciones .tarjeta-inventario {
+  grid-area: inventario;
+}
+
+.seccion-soluciones .tarjeta-preparacion {
+  grid-area: preparacion;
+}
+
+.seccion-soluciones .tarjeta-despachos {
+  grid-area: despachos;
+}
+
+/* Tarjetas */
+
+.seccion-soluciones article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.65rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Cursor sobre la tarjeta */
+
+.seccion-soluciones article:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-acento);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Tarjeta con un elemento interno enfocado */
+
+.seccion-soluciones article:focus-within {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 12px rgba(48, 221, 208, 0.15);
+}
+
+/* Títulos de las tarjetas */
+
+.seccion-soluciones article h3 {
+  text-align: center;
+  line-height: 1.35;
+  margin-bottom: 0;
+}
+
+/* Imágenes y descripciones */
+
+.seccion-soluciones figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.seccion-soluciones img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+/* Listas de funcionalidades de los proyectos */
+
+.seccion-soluciones article ul {
+  padding-left: 1.5rem;
+}
+
+/* 10. FOOTER RESPONSIVE - MOBILE FIRST */
+
+.footer-principal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+}
+
+/* Ubicación */
+
+.footer-ubicacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0.5rem;
+}
+
+.footer-ubicacion iframe {
+  width: 18rem;
+  max-width: 100%;
+  height: 10rem;
+  border-radius: 0.5rem;
+}
+
+/* Copyright */
+
+.footer-principal p {
+  flex: none;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+/* Redes sociales */
+
+.footer-principal ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+/* Interacción de los enlaces de redes sociales */
+
+.footer-principal ul a {
+  display: inline-flex;
+  border-radius: 0.5rem;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Bordes de los iconos */
+
+.footer-principal ul a img {
+  border-radius: 0.5rem;
+}
+
+/* Cursor sobre el icono */
+
+.footer-principal ul a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 12px rgba(48, 221, 208, 0.4);
+}
+
+/* Enlace con foco */
+
+.footer-principal ul a:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Enlace presionado */
+
+.footer-principal ul a:active {
+  transform: scale(0.9);
+}
+
+/* 11. GRID RESPONSIVE - PAGINAS SECUNDARIAS */
+
+/* Las páginas secundarias tienen sus propios mapas de áreas.
+   No utilizan la clase pagina-grid, reservada para Inicio y Proyectos. */
+.pagina-sobre-mi > h1,
+.pagina-servicios > h1,
+.pagina-contacto > h1 {
+  grid-area: titulo-principal;
+}
+
+.pagina-sobre-mi > .seccion-presentacion,
+.pagina-servicios > .seccion-presentacion,
+.pagina-contacto > .seccion-presentacion {
+  grid-area: presentacion;
+}
+
+/* El contenido de cada sección secundaria también utiliza Grid. */
+.contenido-inicio.pagina-sobre-mi .seccion-soluciones,
+.contenido-inicio.pagina-contacto .seccion-soluciones,
+.contenido-inicio.pagina-servicios .seccion-soluciones {
+  display: grid;
+}
+
+/* Servicios: presentación, planes y comparador. */
+.contenido-inicio.pagina-servicios {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "soluciones"
+    "comparador";
+}
+
+.pagina-servicios > .seccion-soluciones {
+  grid-area: soluciones;
+}
+
+/* Sobre el proyecto: una columna en mobile. */
+.contenido-inicio.pagina-sobre-mi {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "mision"
+    "vision"
+    "valores"
+    "metodologia";
+}
+
+.pagina-sobre-mi > .seccion-soluciones {
+  grid-area: mision;
+}
+
+.pagina-sobre-mi > .seccion-vision {
+  grid-area: vision;
+}
+
+/* Contacto: una columna en mobile. */
+.contenido-inicio.pagina-contacto {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "formulario"
+    "medios"
+    "tecnologia";
+}
+
+.pagina-contacto > .seccion-soluciones {
+  grid-area: medios;
+}
+
+.pagina-contacto > .seccion-tecnologia {
+  grid-area: tecnologia;
+}
+
+/* Las secciones con una sola tarjeta ocupan todo el ancho. */
+.contenido-inicio.pagina-sobre-mi .seccion-soluciones,
+.contenido-inicio.pagina-contacto .seccion-soluciones {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "contenido";
+}
+
+.pagina-sobre-mi .seccion-soluciones > article,
+.pagina-contacto .seccion-soluciones > article {
+  grid-area: contenido;
+}
+
+/* Servicios: nombres de area propios para los tres planes. */
+.contenido-inicio.pagina-servicios .seccion-soluciones {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "titulo"
+    "essential"
+    "advanced"
+    "professional";
+}
+
+/* Título de la grilla de Servicios */
+
+.pagina-servicios .seccion-soluciones > h2 {
+  grid-area: titulo;
+}
+
+.pagina-servicios .tarjeta-essential {
+  grid-area: essential;
+}
+
+.pagina-servicios .tarjeta-advanced {
+  grid-area: advanced;
+}
+
+.pagina-servicios .tarjeta-professional {
+  grid-area: professional;
+}
+
+/* Sobre el proyecto: valores y metodología */
+.pagina-sobre-mi > .seccion-valores {
+  grid-area: valores;
+}
+
+.pagina-sobre-mi > .seccion-metodologia {
+  grid-area: metodologia;
+}
+
+.grilla-valores,
+.grilla-metodologia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.grilla-metodologia {
+  padding-left: 0;
+  margin-bottom: 0;
+  list-style-position: inside;
+}
+
+.grilla-metodologia li::marker {
+  color: var(--color-acento);
+  font-weight: 600;
+}
+
+.grilla-valores article,
+.grilla-metodologia li {
+  min-width: 0;
+  padding: 1rem;
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.65rem;
+}
+
+.grilla-valores h3,
+.grilla-metodologia h3 {
+  color: var(--color-acento);
+}
+
+.grilla-valores p,
+.grilla-metodologia p {
+  margin-bottom: 0;
+}
+
+/* Servicios: botones de consulta y tabla comparativa */
+.pagina-servicios > .seccion-comparador {
+  grid-area: comparador;
+  min-width: 0;
+}
+
+.pagina-servicios .boton-consulta {
+  margin-top: auto;
+  color: var(--color-acento);
+  border: 1px solid var(--color-acento);
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.15s ease;
+}
+
+.pagina-servicios .boton-consulta:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+.pagina-servicios .boton-consulta:focus,
+.seccion-comparador .table-responsive:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.pagina-servicios .boton-consulta:active {
+  transform: scale(0.97);
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+}
+
+.tabla-planes {
+  --bs-table-bg: var(--color-tarjeta);
+  --bs-table-color: var(--color-principal);
+  --bs-table-border-color: var(--color-borde);
+  min-width: 36rem;
+  margin-bottom: 0;
+}
+
+/* Encabezados de la tabla comparativa */
+
+.tabla-planes thead th {
+  color: var(--color-acento);
+}
+
+.tabla-planes thead th:not(:first-child) {
+  text-align: center;
+}
+
+/* Funcionalidades incluidas */
+
+.tabla-planes tbody td {
+  color: var(--color-acento);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Funcionalidades no incluidas */
+
+.tabla-planes .no-incluido {
+  color: var(--color-secundario);
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.tabla-planes caption {
+  color: var(--color-secundario);
+}
+
+/* Contacto: formulario de consultas */
+.pagina-contacto > .seccion-formulario {
+  grid-area: formulario;
+  min-width: 0;
+}
+
+.formulario-contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.formulario-contacto .campo-completo {
+  grid-column: 1 / -1;
+}
+
+.formulario-contacto .form-label {
+  color: var(--color-principal);
+  font-weight: 500;
+}
+
+.formulario-contacto .form-control,
+.formulario-contacto .form-select {
+  background-color: var(--color-fondo);
+  color: var(--color-principal);
+  border-color: var(--color-borde);
+  color-scheme: dark;
+}
+
+.formulario-contacto .form-control:focus,
+.formulario-contacto .form-select:focus {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 0.2rem rgba(48, 221, 208, 0.2);
+}
+
+.formulario-contacto textarea {
+  resize: vertical;
+}
+
+.formulario-contacto .nota-formulario {
+  color: var(--color-secundario);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.acciones-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.formulario-contacto .btn {
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--color-acento);
+  color: var(--color-acento);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.formulario-contacto .boton-validar,
+.formulario-contacto .btn:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+.formulario-contacto .btn:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.formulario-contacto .btn:active {
+  transform: scale(0.97);
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+/* Navegación comercial de Inicio y Proyectos */
+.contenido-inicio.pagina-grid.pagina-proyectos {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "soluciones"
+    "comercial";
+}
+
+.pagina-proyectos > .seccion-comercial {
+  grid-area: comercial;
+  min-width: 0;
+}
+
+.acciones-comerciales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.acciones-comerciales .boton-comercial {
+  flex: 1 1 100%;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border: 1px solid var(--color-acento);
+  font-weight: 600;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.acciones-comerciales .boton-comercial-secundario,
+.acciones-comerciales .boton-comercial:hover {
+  background-color: transparent;
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+.acciones-comerciales .boton-comercial-secundario:hover {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+.acciones-comerciales .boton-comercial:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.acciones-comerciales .boton-comercial:active {
+  transform: scale(0.97);
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+/* 12. MEDIA QUERIES */
+
+/* MEDIA QUERY - TABLET */
+
+@media (min-width: 768px) {
+  .acciones-comerciales .boton-comercial {
+    flex: 0 1 auto;
+  }
+
+  .formulario-contacto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grilla-valores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grilla-metodologia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contenido-inicio.pagina-grid .seccion-soluciones {
+    grid-template-columns: repeat(2, minmax(16rem, 1fr));
+
+    grid-template-areas:
+      "titulo titulo"
+      "inventario preparacion"
+      "despachos despachos";
+  }
+
+  /* Servicios: dos planes en fila y uno a lo ancho. */
+  .contenido-inicio.pagina-servicios .seccion-soluciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "titulo titulo"
+      "essential advanced"
+      "professional professional";
+  }
+
+  /* Imágenes de las tarjetas que ocupan dos columnas */
+
+  .contenido-inicio.pagina-grid .tarjeta-despachos figure,
+  .contenido-inicio.pagina-servicios .tarjeta-professional figure {
+    width: calc((100% - 1.5rem) / 2);
+    align-self: center;
+  }
+}
+
+/* MEDIA QUERY - ESCRITORIO */
+
+@media (min-width: 1024px) {
+  .grilla-metodologia {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .contenido-inicio.pagina-grid .seccion-soluciones {
+    grid-template-columns: repeat(3, minmax(16rem, 1fr));
+
+    grid-template-areas:
+      "titulo titulo titulo"
+      "inventario preparacion despachos";
+  }
+
+  /* Recuperar el ancho completo de las imágenes */
+
+  .contenido-inicio.pagina-grid .tarjeta-despachos figure,
+  .contenido-inicio.pagina-servicios .tarjeta-professional figure {
+    width: 100%;
+  }
+
+  /* Footer - Escritorio */
+
+  .footer-principal {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .footer-ubicacion {
+    width: auto;
+    flex: 0 1 18rem;
+    align-items: flex-start;
+  }
+
+  .footer-principal p {
+    flex: 1 1 12rem;
+  }
+
+  .footer-principal ul {
+    justify-content: flex-end;
+  }
+
+  /* Servicios: los tres planes en columnas iguales. */
+  .contenido-inicio.pagina-servicios .seccion-soluciones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "titulo titulo titulo"
+      "essential advanced professional";
+  }
+}
