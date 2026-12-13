@@ -1,0 +1,242 @@
+@use "../utilities/variables" as *;
+
+// GRILLA PRINCIPAL
+
+.contenido-inicio.pagina-grid {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "soluciones";
+}
+
+.pagina-grid {
+  > h1 {
+    grid-area: titulo-principal;
+  }
+
+  > .seccion-presentacion {
+    grid-area: presentacion;
+  }
+
+  > .seccion-soluciones {
+    grid-area: soluciones;
+  }
+}
+
+// GRILLA DE INICIO
+
+.contenido-inicio.pagina-grid.pagina-inicio {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "galeria"
+    "soluciones";
+}
+
+.pagina-inicio > .seccion-galeria {
+  grid-area: galeria;
+  min-width: 0;
+}
+
+// GRILLA DE PROYECTOS
+
+.contenido-inicio.pagina-grid.pagina-proyectos {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "soluciones"
+    "comercial";
+}
+
+.pagina-proyectos > .seccion-comercial {
+  grid-area: comercial;
+  min-width: 0;
+}
+
+// DISTRIBUCION DE SOLUCIONES
+
+.contenido-inicio {
+  .seccion-soluciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espaciado-lg;
+  }
+
+  &.pagina-grid .seccion-soluciones {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "titulo"
+      "inventario"
+      "preparacion"
+      "despachos";
+  }
+
+  &:not(.pagina-grid) .seccion-soluciones > article {
+    flex: 1 1 16rem;
+  }
+}
+
+.seccion-soluciones {
+  h2 {
+    width: 100%;
+  }
+
+  .tarjeta-inventario {
+    grid-area: inventario;
+  }
+
+  .tarjeta-preparacion {
+    grid-area: preparacion;
+  }
+
+  .tarjeta-despachos {
+    grid-area: despachos;
+  }
+}
+
+.contenido-inicio.pagina-grid .seccion-soluciones > h2 {
+  grid-area: titulo;
+}
+
+// PAGINAS SECUNDARIAS
+
+.pagina-sobre-mi,
+.pagina-servicios,
+.pagina-contacto {
+  > h1 {
+    grid-area: titulo-principal;
+  }
+
+  > .seccion-presentacion {
+    grid-area: presentacion;
+  }
+}
+
+.contenido-inicio.pagina-sobre-mi .seccion-soluciones,
+.contenido-inicio.pagina-contacto .seccion-soluciones,
+.contenido-inicio.pagina-servicios .seccion-soluciones {
+  display: grid;
+}
+
+// GRILLA DE SERVICIOS
+
+.contenido-inicio.pagina-servicios {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "soluciones"
+    "comparador";
+
+  .seccion-soluciones {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "titulo"
+      "essential"
+      "advanced"
+      "professional";
+  }
+}
+
+.pagina-servicios {
+  > .seccion-soluciones {
+    grid-area: soluciones;
+  }
+
+  > .seccion-comparador {
+    grid-area: comparador;
+    min-width: 0;
+  }
+
+  .seccion-soluciones > h2 {
+    grid-area: titulo;
+  }
+
+  .tarjeta-essential {
+    grid-area: essential;
+  }
+
+  .tarjeta-advanced {
+    grid-area: advanced;
+  }
+
+  .tarjeta-professional {
+    grid-area: professional;
+  }
+}
+
+// GRILLA SOBRE EL PROYECTO
+
+.contenido-inicio.pagina-sobre-mi {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "mision"
+    "vision"
+    "valores"
+    "metodologia";
+}
+
+.pagina-sobre-mi {
+  > .seccion-soluciones {
+    grid-area: mision;
+  }
+
+  > .seccion-vision {
+    grid-area: vision;
+  }
+
+  > .seccion-valores {
+    grid-area: valores;
+  }
+
+  > .seccion-metodologia {
+    grid-area: metodologia;
+  }
+}
+
+.grilla-valores,
+.grilla-metodologia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $espaciado-md;
+}
+
+// GRILLA DE CONTACTO
+
+.contenido-inicio.pagina-contacto {
+  grid-template-areas:
+    "titulo-principal"
+    "presentacion"
+    "formulario"
+    "medios"
+    "tecnologia";
+}
+
+.pagina-contacto {
+  > .seccion-formulario {
+    grid-area: formulario;
+    min-width: 0;
+  }
+
+  > .seccion-soluciones {
+    grid-area: medios;
+  }
+
+  > .seccion-tecnologia {
+    grid-area: tecnologia;
+  }
+}
+
+// SECCIONES CON UNA SOLA TARJETA
+
+.contenido-inicio.pagina-sobre-mi .seccion-soluciones,
+.contenido-inicio.pagina-contacto .seccion-soluciones {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "contenido";
+}
+
+.pagina-sobre-mi .seccion-soluciones > article,
+.pagina-contacto .seccion-soluciones > article {
+  grid-area: contenido;
+}

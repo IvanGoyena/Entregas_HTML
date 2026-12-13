@@ -1,0 +1,39 @@
+@use "../utilities/variables" as *;
+
+// FLEXBOX
+
+@mixin flex($direccion: row, $justificar: flex-start, $alinear: stretch) {
+  display: flex;
+  flex-direction: $direccion;
+  justify-content: $justificar;
+  align-items: $alinear;
+}
+
+// BORDE
+
+@mixin borde($color: $color-borde) {
+  border: $ancho-borde solid $color;
+}
+
+// ESTADO DE FOCO
+
+@mixin foco($separacion: 2px) {
+  outline: 2px solid $color-acento;
+  outline-offset: $separacion;
+}
+
+// MEDIA QUERY TABLET
+
+@mixin tablet {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+// MEDIA QUERY ESCRITORIO
+
+@mixin escritorio {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}

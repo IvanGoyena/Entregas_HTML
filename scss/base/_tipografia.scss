@@ -1,0 +1,38 @@
+@use "../utilities/variables" as *;
+
+// FUENTE EXTERNA
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+// TITULO PRINCIPAL
+
+h1 {
+  font-size: $texto-h1;
+  font-weight: $peso-bold;
+  line-height: 1.2;
+  color: $color-acento;
+}
+
+// TITULOS SECUNDARIOS
+
+h2 {
+  font-size: $texto-h2;
+  font-weight: $peso-semibold;
+  line-height: 1.3;
+}
+
+// SUBTITULOS
+
+h3 {
+  font-size: $texto-h3;
+  font-weight: $peso-semibold;
+}
+
+// PARRAFOS
+
+p {
+  font-size: $texto-normal;
+  font-weight: $peso-regular;
+  line-height: 1.6;
+  color: $color-secundario;
+}

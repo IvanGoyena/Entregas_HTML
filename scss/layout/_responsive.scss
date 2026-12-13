@@ -1,0 +1,106 @@
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+// MEDIA QUERY - TABLET
+
+@include tablet {
+  .acciones-comerciales .boton-comercial {
+    flex: 0 1 auto;
+  }
+
+  .formulario-contacto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grilla-valores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grilla-metodologia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contenido-inicio.pagina-grid .seccion-soluciones {
+    grid-template-columns: repeat(2, minmax(16rem, 1fr));
+
+    grid-template-areas:
+      "titulo titulo"
+      "inventario preparacion"
+      "despachos despachos";
+  }
+
+  // SERVICIOS
+
+  .contenido-inicio.pagina-servicios .seccion-soluciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-areas:
+      "titulo titulo"
+      "essential advanced"
+      "professional professional";
+  }
+
+  // IMAGENES DE TARJETAS
+
+  .contenido-inicio.pagina-grid .tarjeta-despachos figure,
+  .contenido-inicio.pagina-servicios .tarjeta-professional figure {
+    width: calc((100% - #{$espaciado-lg}) / 2);
+    align-self: center;
+  }
+}
+
+// MEDIA QUERY - ESCRITORIO
+
+@include escritorio {
+  .grilla-metodologia {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .contenido-inicio.pagina-grid .seccion-soluciones {
+    grid-template-columns: repeat(3, minmax(16rem, 1fr));
+
+    grid-template-areas:
+      "titulo titulo titulo"
+      "inventario preparacion despachos";
+  }
+
+  // IMAGENES DE TARJETAS
+
+  .contenido-inicio.pagina-grid .tarjeta-despachos figure,
+  .contenido-inicio.pagina-servicios .tarjeta-professional figure {
+    width: 100%;
+  }
+
+  // FOOTER
+
+  .footer-principal {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: $espaciado-xl;
+
+    p {
+      flex: 1 1 12rem;
+    }
+
+    ul {
+      justify-content: flex-end;
+    }
+  }
+
+  .footer-ubicacion {
+    width: auto;
+    flex: 0 1 18rem;
+    align-items: flex-start;
+  }
+
+  // SERVICIOS
+
+  .contenido-inicio.pagina-servicios .seccion-soluciones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    grid-template-areas:
+      "titulo titulo titulo"
+      "essential advanced professional";
+  }
+}

@@ -1,0 +1,18 @@
+@use "../utilities/variables" as *;
+
+// ESTILOS GENERALES
+
+body {
+  background-color: $color-fondo;
+  color: $color-principal;
+  font-family: $fuente-principal;
+  min-height: 100vh;
+}
+
+// CONFIGURACION GENERAL DE IMAGENES
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

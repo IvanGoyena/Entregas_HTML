@@ -1,0 +1,18 @@
+@use "../utilities/variables" as *;
+
+// ENCABEZADO PRINCIPAL
+
+.encabezado-principal {
+  padding: $espaciado-md clamp($espaciado-sm, 3vw, $espaciado-xl);
+  background-color: $color-superficie;
+  border-bottom: $ancho-borde solid $color-borde;
+
+  // LOGO
+
+  img {
+    display: block;
+    width: clamp(8rem, 16vw, 11.25rem);
+    max-width: 100%;
+    height: auto;
+  }
+}

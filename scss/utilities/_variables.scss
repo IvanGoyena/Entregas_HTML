@@ -1,0 +1,55 @@
+// COLORES
+
+$color-fondo: #071827;
+$color-superficie: #102b40;
+$color-tarjeta: #16364d;
+$color-principal: #ffffff;
+$color-secundario: #b6ccdd;
+$color-acento: #30ddd0;
+$color-borde: #24465b;
+$color-enlace: #a4d7ff;
+
+// TIPOGRAFIA
+
+$fuente-principal: "Inter", Arial, sans-serif;
+
+// PESOS TIPOGRAFICOS
+
+$peso-regular: 400;
+$peso-medio: 500;
+$peso-semibold: 600;
+$peso-bold: 700;
+
+// TAMAÑOS TIPOGRAFICOS
+
+$texto-normal: 1rem;
+$texto-h1: clamp(1.5rem, calc(1rem + 2vw), 2.1rem);
+$texto-h2: clamp(1.25rem, calc(1rem + 1vw), 1.5rem);
+$texto-h3: 1.25rem;
+
+// ESPACIADOS
+
+$espaciado-xs: 0.5rem;
+$espaciado-sm: 0.75rem;
+$espaciado-md: 1rem;
+$espaciado-lg: 1.5rem;
+$espaciado-xl: 2rem;
+
+// BORDES
+
+$radio-pequeno: 0.35rem;
+$radio-medio: 0.5rem;
+$radio-tarjeta: 0.65rem;
+$radio-grande: 0.75rem;
+
+$ancho-borde: 1px;
+
+// TRANSICIONES
+
+$transicion-rapida: 0.15s ease;
+$transicion-normal: 0.25s ease;
+
+// BREAKPOINTS
+
+$tablet: 768px;
+$desktop: 1024px;

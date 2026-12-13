@@ -1,3 +1,420 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+h1 {
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #30ddd0;
+}
 
+h2 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #b6ccdd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #071827;
+  color: #ffffff;
+  font-family: "Inter", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.encabezado-principal {
+  padding: 1rem clamp(0.75rem, 3vw, 2rem);
+  background-color: #102b40;
+  border-bottom: 1px solid #24465b;
+}
+.encabezado-principal img {
+  display: block;
+  width: clamp(8rem, 16vw, 11.25rem);
+  max-width: 100%;
+  height: auto;
+}
+
+.encabezado-principal .navbar {
+  width: 100%;
+  padding: 0;
+  background-color: #102b40;
+}
+
+.navbar .navbar-brand {
+  margin: 0;
+  padding: 0;
+}
+.navbar .container-fluid {
+  padding: 0;
+}
+.navbar .navbar-nav {
+  gap: clamp(0.25rem, 1.2vw, 1.5rem);
+}
+.navbar .nav-link {
+  color: #a4d7ff;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.35rem;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.15s ease;
+}
+.navbar .nav-link.active {
+  color: #30ddd0;
+}
+.navbar .nav-link:hover {
+  color: #30ddd0;
+  background-color: #16364d;
+}
+.navbar .nav-link:focus {
+  color: #30ddd0;
+  outline: 2px solid #30ddd0;
+  outline-offset: 2px;
+}
+.navbar .nav-link:active {
+  color: #30ddd0;
+  transform: scale(0.95);
+}
+.navbar .navbar-toggler {
+  border: 1px solid #24465b;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+}
+.navbar .navbar-toggler:hover {
+  background-color: #16364d;
+  border-color: #30ddd0;
+}
+.navbar .navbar-toggler:focus {
+  border-color: #30ddd0;
+  box-shadow: none;
+  outline: 2px solid #30ddd0;
+  outline-offset: 2px;
+}
+.navbar .navbar-toggler:active {
+  transform: scale(0.95);
+}
+
+.contenido-inicio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+.contenido-inicio section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background-color: #102b40;
+  border: 1px solid #24465b;
+  border-radius: 0.75rem;
+}
+
+.pagina-contacto .seccion-tecnologia img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contenido-inicio.pagina-grid {
+  grid-template-areas: "titulo-principal" "presentacion" "soluciones";
+}
+
+.pagina-grid > h1 {
+  grid-area: titulo-principal;
+}
+.pagina-grid > .seccion-presentacion {
+  grid-area: presentacion;
+}
+.pagina-grid > .seccion-soluciones {
+  grid-area: soluciones;
+}
+
+.contenido-inicio.pagina-grid.pagina-inicio {
+  grid-template-areas: "titulo-principal" "presentacion" "galeria" "soluciones";
+}
+
+.pagina-inicio > .seccion-galeria {
+  grid-area: galeria;
+  min-width: 0;
+}
+
+.contenido-inicio.pagina-grid.pagina-proyectos {
+  grid-template-areas: "titulo-principal" "presentacion" "soluciones" "comercial";
+}
+
+.pagina-proyectos > .seccion-comercial {
+  grid-area: comercial;
+  min-width: 0;
+}
+
+.contenido-inicio .seccion-soluciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.contenido-inicio.pagina-grid .seccion-soluciones {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: "titulo" "inventario" "preparacion" "despachos";
+}
+.contenido-inicio:not(.pagina-grid) .seccion-soluciones > article {
+  flex: 1 1 16rem;
+}
+
+.seccion-soluciones h2 {
+  width: 100%;
+}
+.seccion-soluciones .tarjeta-inventario {
+  grid-area: inventario;
+}
+.seccion-soluciones .tarjeta-preparacion {
+  grid-area: preparacion;
+}
+.seccion-soluciones .tarjeta-despachos {
+  grid-area: despachos;
+}
+
+.contenido-inicio.pagina-grid .seccion-soluciones > h2 {
+  grid-area: titulo;
+}
+
+.pagina-sobre-mi > h1,
+.pagina-servicios > h1,
+.pagina-contacto > h1 {
+  grid-area: titulo-principal;
+}
+.pagina-sobre-mi > .seccion-presentacion,
+.pagina-servicios > .seccion-presentacion,
+.pagina-contacto > .seccion-presentacion {
+  grid-area: presentacion;
+}
+
+.contenido-inicio.pagina-sobre-mi .seccion-soluciones,
+.contenido-inicio.pagina-contacto .seccion-soluciones,
+.contenido-inicio.pagina-servicios .seccion-soluciones {
+  display: grid;
+}
+
+.contenido-inicio.pagina-servicios {
+  grid-template-areas: "titulo-principal" "presentacion" "soluciones" "comparador";
+}
+.contenido-inicio.pagina-servicios .seccion-soluciones {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "titulo" "essential" "advanced" "professional";
+}
+
+.pagina-servicios > .seccion-soluciones {
+  grid-area: soluciones;
+}
+.pagina-servicios > .seccion-comparador {
+  grid-area: comparador;
+  min-width: 0;
+}
+.pagina-servicios .seccion-soluciones > h2 {
+  grid-area: titulo;
+}
+.pagina-servicios .tarjeta-essential {
+  grid-area: essential;
+}
+.pagina-servicios .tarjeta-advanced {
+  grid-area: advanced;
+}
+.pagina-servicios .tarjeta-professional {
+  grid-area: professional;
+}
+
+.contenido-inicio.pagina-sobre-mi {
+  grid-template-areas: "titulo-principal" "presentacion" "mision" "vision" "valores" "metodologia";
+}
+
+.pagina-sobre-mi > .seccion-soluciones {
+  grid-area: mision;
+}
+.pagina-sobre-mi > .seccion-vision {
+  grid-area: vision;
+}
+.pagina-sobre-mi > .seccion-valores {
+  grid-area: valores;
+}
+.pagina-sobre-mi > .seccion-metodologia {
+  grid-area: metodologia;
+}
+
+.grilla-valores,
+.grilla-metodologia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.contenido-inicio.pagina-contacto {
+  grid-template-areas: "titulo-principal" "presentacion" "formulario" "medios" "tecnologia";
+}
+
+.pagina-contacto > .seccion-formulario {
+  grid-area: formulario;
+  min-width: 0;
+}
+.pagina-contacto > .seccion-soluciones {
+  grid-area: medios;
+}
+.pagina-contacto > .seccion-tecnologia {
+  grid-area: tecnologia;
+}
+
+.contenido-inicio.pagina-sobre-mi .seccion-soluciones,
+.contenido-inicio.pagina-contacto .seccion-soluciones {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "contenido";
+}
+
+.pagina-sobre-mi .seccion-soluciones > article,
+.pagina-contacto .seccion-soluciones > article {
+  grid-area: contenido;
+}
+
+.footer-principal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background-color: #102b40;
+  border-top: 1px solid #24465b;
+}
+
+.footer-ubicacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0.5rem;
+}
+.footer-ubicacion iframe {
+  width: 18rem;
+  max-width: 100%;
+  height: 10rem;
+  border-radius: 0.5rem;
+}
+
+.footer-principal p {
+  flex: none;
+  text-align: center;
+  margin-bottom: 0;
+}
+.footer-principal ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  list-style: none;
+}
+.footer-principal ul a {
+  display: inline-flex;
+  border-radius: 0.5rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-principal ul a img {
+  border-radius: 0.5rem;
+}
+.footer-principal ul a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 12px rgba(48, 221, 208, 0.4);
+}
+.footer-principal ul a:focus {
+  outline: 2px solid #30ddd0;
+  outline-offset: 3px;
+}
+.footer-principal ul a:active {
+  transform: scale(0.9);
+}
+
+@media (min-width: 768px) {
+  .acciones-comerciales .boton-comercial {
+    flex: 0 1 auto;
+  }
+  .formulario-contacto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grilla-valores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grilla-metodologia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contenido-inicio.pagina-grid .seccion-soluciones {
+    grid-template-columns: repeat(2, minmax(16rem, 1fr));
+    grid-template-areas: "titulo titulo" "inventario preparacion" "despachos despachos";
+  }
+  .contenido-inicio.pagina-servicios .seccion-soluciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "titulo titulo" "essential advanced" "professional professional";
+  }
+  .contenido-inicio.pagina-grid .tarjeta-despachos figure,
+  .contenido-inicio.pagina-servicios .tarjeta-professional figure {
+    width: calc((100% - 1.5rem) / 2);
+    align-self: center;
+  }
+}
+@media (min-width: 1024px) {
+  .grilla-metodologia {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .contenido-inicio.pagina-grid .seccion-soluciones {
+    grid-template-columns: repeat(3, minmax(16rem, 1fr));
+    grid-template-areas: "titulo titulo titulo" "inventario preparacion despachos";
+  }
+  .contenido-inicio.pagina-grid .tarjeta-despachos figure,
+  .contenido-inicio.pagina-servicios .tarjeta-professional figure {
+    width: 100%;
+  }
+  .footer-principal {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+  .footer-principal p {
+    flex: 1 1 12rem;
+  }
+  .footer-principal ul {
+    justify-content: flex-end;
+  }
+  .footer-ubicacion {
+    width: auto;
+    flex: 0 1 18rem;
+    align-items: flex-start;
+  }
+  .contenido-inicio.pagina-servicios .seccion-soluciones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "titulo titulo titulo" "essential advanced professional";
+  }
+}
 
 /*# sourceMappingURL=styles.css.map */

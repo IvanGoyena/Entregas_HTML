@@ -1,0 +1,97 @@
+@use "../utilities/variables" as *;
+
+// NAVBAR DE BOOTSTRAP
+
+.encabezado-principal {
+  .navbar {
+    width: 100%;
+    padding: 0;
+    background-color: $color-superficie;
+  }
+}
+
+// NAVEGACION
+
+.navbar {
+  .navbar-brand {
+    margin: 0;
+    padding: 0;
+  }
+
+  .container-fluid {
+    padding: 0;
+  }
+
+  .navbar-nav {
+    gap: clamp(0.25rem, 1.2vw, $espaciado-lg);
+  }
+
+  // ENLACES DE NAVEGACION
+
+  .nav-link {
+    color: $color-enlace;
+    font-size: $texto-normal;
+    font-weight: $peso-medio;
+    border-radius: $radio-pequeno;
+
+    transition:
+      color $transicion-normal,
+      background-color $transicion-normal,
+      transform $transicion-rapida;
+
+    // PAGINA SELECCIONADA
+
+    &.active {
+      color: $color-acento;
+    }
+
+    // CURSOR SOBRE EL ENLACE
+
+    &:hover {
+      color: $color-acento;
+      background-color: $color-tarjeta;
+    }
+
+    // ENLACE CON FOCO
+
+    &:focus {
+      color: $color-acento;
+      outline: 2px solid $color-acento;
+      outline-offset: 2px;
+    }
+
+    // ENLACE PRESIONADO
+
+    &:active {
+      color: $color-acento;
+      transform: scale(0.95);
+    }
+  }
+
+  // MENU HAMBURGUESA
+
+  .navbar-toggler {
+    border: $ancho-borde solid $color-borde;
+
+    transition:
+      background-color $transicion-normal,
+      border-color $transicion-normal,
+      transform $transicion-rapida;
+
+    &:hover {
+      background-color: $color-tarjeta;
+      border-color: $color-acento;
+    }
+
+    &:focus {
+      border-color: $color-acento;
+      box-shadow: none;
+      outline: 2px solid $color-acento;
+      outline-offset: 2px;
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+}
