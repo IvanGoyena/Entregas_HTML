@@ -1,0 +1,104 @@
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+// FORMULARIO DE CONTACTO
+
+.formulario-contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $espaciado-md;
+
+  // CAMPOS DE ANCHO COMPLETO
+
+  .campo-completo {
+    grid-column: 1 / -1;
+  }
+
+  // ETIQUETAS
+
+  .form-label {
+    color: $color-principal;
+    font-weight: $peso-medio;
+  }
+
+  // CAMPOS DE BOOTSTRAP
+
+  .form-control,
+  .form-select {
+    background-color: $color-fondo;
+    color: $color-principal;
+    border-color: $color-borde;
+    color-scheme: dark;
+
+    // CAMPO CON FOCO
+
+    &:focus {
+      border-color: $color-acento;
+      box-shadow: $sombra-campo-foco;
+    }
+  }
+
+  // CAMPO DE MENSAJE
+
+  textarea {
+    resize: vertical;
+  }
+
+  // TEXTO INFORMATIVO
+
+  .nota-formulario {
+    color: $color-secundario;
+    font-size: $texto-pequeno;
+    margin-bottom: 0;
+  }
+}
+
+// CONTENEDOR DE BOTONES
+
+.acciones-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $espaciado-sm;
+}
+
+// BOTONES DEL FORMULARIO
+
+.formulario-contacto {
+  .btn {
+    padding: $espaciado-galeria $espaciado-intermedio;
+
+    @include borde($color-acento);
+
+    color: $color-acento;
+
+    transition:
+      background-color $transicion-normal,
+      color $transicion-normal,
+      transform $transicion-rapida;
+  }
+
+  // BOTON PRINCIPAL Y ESTADO HOVER
+
+  .boton-validar,
+  .btn:hover {
+    background-color: $color-acento;
+    color: $color-fondo;
+  }
+
+  .btn {
+    // BOTON CON FOCO
+
+    &:focus {
+      @include foco(3px);
+    }
+
+    // BOTON PRESIONADO
+
+    &:active {
+      transform: scale($escala-boton-activo);
+      background-color: $color-tarjeta;
+      color: $color-acento;
+      border-color: $color-acento;
+    }
+  }
+}

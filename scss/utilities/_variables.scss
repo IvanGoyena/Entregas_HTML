@@ -53,3 +53,60 @@ $transicion-normal: 0.25s ease;
 
 $tablet: 768px;
 $desktop: 1024px;
+
+// COLORES COMPLEMENTARIOS
+
+$color-negro: #000000;
+
+// ESPACIADOS COMPLEMENTARIOS
+
+$espaciado-intermedio: 1.25rem;
+
+// TRANSICIONES COMPLEMENTARIAS
+
+$transicion-lenta: 0.3s ease;
+
+// SOMBRAS
+
+$sombra-tarjeta: 0 4px 12px rgba($color-negro, 0.12);
+$sombra-tarjeta-hover: 0 8px 20px rgba($color-negro, 0.3);
+$sombra-tarjeta-foco: 0 0 12px rgba($color-acento, 0.15);
+
+// TRANSFORMACIONES
+
+$escala-boton-activo: 0.97;
+$desplazamiento-tarjeta: -5px;
+
+// TRANSICIONES DE COMPONENTES
+
+$transicion-media: 0.2s ease;
+
+// ESPACIADOS Y BORDES COMPLEMENTARIOS
+
+$espaciado-xxs: 0.25rem;
+$espaciado-galeria: 0.65rem;
+$radio-circular: 50%;
+
+// TRANSFORMACIONES INTERACTIVAS
+
+$escala-hover: 1.15;
+$escala-activo: 0.9;
+$escala-presionado: 0.95;
+
+// FONDOS DEL CAROUSEL
+
+$fondo-carousel-texto: rgba($color-fondo, 0.9);
+$fondo-carousel-control: rgba($color-fondo, 0.8);
+
+// SOMBRAS
+
+$sombra-acento: 0 0 12px $color-acento;
+
+// VARIABLES DE FORMULARIOS
+
+$texto-pequeno: 0.9rem;
+$sombra-campo-foco: 0 0 0 0.2rem rgba($color-acento, 0.2);
+
+// VARIABLES DE TABLAS
+
+$ancho-minimo-tabla: 36rem;

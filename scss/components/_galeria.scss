@@ -1,0 +1,144 @@
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+// GALERIA DE BOOTSTRAP
+
+.seccion-galeria {
+  > h2 {
+    text-align: center;
+    margin-bottom: $espaciado-xxs;
+  }
+
+  .carousel {
+    width: 100%;
+    max-width: 75rem;
+    margin: 0 auto;
+    overflow: hidden;
+
+    @include borde;
+
+    border-radius: $radio-grande;
+  }
+
+  // IMAGENES DEL CAROUSEL
+
+  .carousel-item {
+    img {
+      width: 100%;
+      height: clamp(18rem, 40vw, 36rem);
+      object-fit: cover;
+    }
+  }
+
+  // TEXTOS DEL CAROUSEL
+
+  .carousel-caption {
+    background-color: $fondo-carousel-texto;
+    left: 12%;
+    right: 12%;
+    bottom: 2.75rem;
+    padding: clamp($espaciado-galeria, 1.5vw, $espaciado-md);
+    border-radius: $radio-medio;
+    text-align: center;
+
+    h3 {
+      color: $color-acento;
+      font-size: clamp($texto-normal, 2vw, 1.75rem);
+      text-align: center;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      color: $color-principal;
+      font-size: clamp(0.8rem, 1.5vw, $texto-normal);
+      text-align: center;
+      line-height: 1.4;
+      margin-bottom: 0;
+    }
+  }
+
+  // CONTROLES DEL CAROUSEL
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 12%;
+    opacity: 1;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    width: $espaciado-xl;
+    height: $espaciado-xl;
+    background-color: $fondo-carousel-control;
+    background-size: 55%;
+    border-radius: $radio-circular;
+
+    transition:
+      background-color $transicion-normal,
+      transform $transicion-media,
+      box-shadow $transicion-normal;
+  }
+
+  // ESTADOS DE LA FLECHA ANTERIOR
+
+  .carousel-control-prev {
+    &:hover .carousel-control-prev-icon {
+      background-color: $color-tarjeta;
+      transform: scale($escala-hover);
+      box-shadow: $sombra-acento;
+    }
+
+    &:focus .carousel-control-prev-icon {
+      @include foco(3px);
+    }
+
+    &:active .carousel-control-prev-icon {
+      transform: scale($escala-activo);
+    }
+  }
+
+  // ESTADOS DE LA FLECHA SIGUIENTE
+
+  .carousel-control-next {
+    &:hover .carousel-control-next-icon {
+      background-color: $color-tarjeta;
+      transform: scale($escala-hover);
+      box-shadow: $sombra-acento;
+    }
+
+    &:focus .carousel-control-next-icon {
+      @include foco(3px);
+    }
+
+    &:active .carousel-control-next-icon {
+      transform: scale($escala-activo);
+    }
+  }
+
+  // INDICADORES DEL CAROUSEL
+
+  .carousel-indicators {
+    margin-bottom: $espaciado-galeria;
+
+    button {
+      background-color: $color-acento;
+
+      transition:
+        opacity $transicion-normal,
+        transform $transicion-media;
+
+      &:hover {
+        opacity: 1;
+        transform: scale($escala-hover);
+      }
+
+      &:focus {
+        @include foco;
+      }
+
+      &:active {
+        transform: scale($escala-activo);
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+// CONTENEDOR DE LA TABLA COMPARATIVA
+
+.seccion-comparador {
+  .table-responsive {
+    &:focus {
+      @include foco;
+    }
+  }
+}
+
+// TABLA COMPARATIVA DE PLANES
+
+.tabla-planes {
+  // VARIABLES DE BOOTSTRAP
+
+  --bs-table-bg: #{$color-tarjeta};
+  --bs-table-color: #{$color-principal};
+  --bs-table-border-color: #{$color-borde};
+
+  min-width: $ancho-minimo-tabla;
+  margin-bottom: 0;
+
+  // ENCABEZADOS
+
+  thead {
+    th {
+      color: $color-acento;
+
+      &:not(:first-child) {
+        text-align: center;
+      }
+    }
+  }
+
+  // FUNCIONALIDADES INCLUIDAS
+
+  tbody {
+    td {
+      color: $color-acento;
+      font-weight: $peso-medio;
+      text-align: center;
+    }
+  }
+
+  // FUNCIONALIDADES NO INCLUIDAS
+
+  .no-incluido {
+    color: $color-secundario;
+    font-weight: $peso-regular;
+    opacity: 0.6;
+  }
+
+  // DESCRIPCION DE LA TABLA
+
+  caption {
+    color: $color-secundario;
+  }
+}

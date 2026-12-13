@@ -1,0 +1,136 @@
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+// BOTONES DE FUNCIONALIDADES
+
+.boton-funcionalidades {
+  width: 100%;
+  margin-top: auto;
+  padding: $espaciado-sm $espaciado-md;
+  background-color: transparent;
+  color: $color-acento;
+
+  @include borde($color-acento);
+
+  border-radius: $radio-medio;
+  font-weight: $peso-semibold;
+
+  transition:
+    background-color $transicion-normal,
+    color $transicion-normal,
+    border-color $transicion-normal,
+    transform $transicion-rapida,
+    box-shadow $transicion-normal;
+
+  // PERSONALIZACION DE BOOTSTRAP
+
+  &.btn {
+    &:hover {
+      background-color: $color-acento;
+      color: $color-fondo;
+      border-color: $color-acento;
+    }
+
+    &:focus {
+      background-color: $color-tarjeta;
+      color: $color-acento;
+      border-color: $color-acento;
+      box-shadow: none;
+
+      @include foco(3px);
+    }
+
+    &:active {
+      background-color: $color-acento;
+      color: $color-fondo;
+      border-color: $color-acento;
+      transform: scale($escala-boton-activo);
+    }
+  }
+}
+
+// BOTONES DE CONSULTA DE PLANES
+
+.pagina-servicios {
+  .boton-consulta {
+    margin-top: auto;
+    color: $color-acento;
+
+    @include borde($color-acento);
+
+    transition:
+      color $transicion-normal,
+      background-color $transicion-normal,
+      transform $transicion-rapida;
+
+    &:hover {
+      background-color: $color-acento;
+      color: $color-fondo;
+    }
+
+    &:focus {
+      @include foco;
+    }
+
+    &:active {
+      transform: scale($escala-boton-activo);
+      background-color: $color-acento;
+      color: $color-fondo;
+      border-color: $color-acento;
+    }
+  }
+}
+
+// BOTONES COMERCIALES
+
+.acciones-comerciales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $espaciado-sm;
+  justify-content: center;
+
+  .boton-comercial {
+    flex: 1 1 100%;
+    padding: $espaciado-sm $espaciado-intermedio;
+    background-color: $color-acento;
+    color: $color-fondo;
+
+    @include borde($color-acento);
+
+    font-weight: $peso-semibold;
+
+    transition:
+      background-color $transicion-normal,
+      color $transicion-normal,
+      transform $transicion-rapida;
+  }
+
+  .boton-comercial-secundario,
+  .boton-comercial:hover {
+    background-color: transparent;
+    color: $color-acento;
+    border-color: $color-acento;
+  }
+
+  .boton-comercial-secundario {
+    &:hover {
+      background-color: $color-acento;
+      color: $color-fondo;
+    }
+  }
+
+  .boton-comercial {
+    &:focus {
+      @include foco(3px);
+
+      box-shadow: none;
+    }
+
+    &:active {
+      transform: scale($escala-boton-activo);
+      background-color: $color-tarjeta;
+      color: $color-acento;
+      border-color: $color-acento;
+    }
+  }
+}

@@ -1,0 +1,101 @@
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+// TARJETAS DE SOLUCIONES
+
+.seccion-soluciones {
+  article {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: $espaciado-md;
+    padding: $espaciado-intermedio;
+    background-color: $color-tarjeta;
+
+    @include borde;
+
+    border-radius: $radio-tarjeta;
+    box-shadow: $sombra-tarjeta;
+
+    transition:
+      transform $transicion-lenta,
+      border-color $transicion-lenta,
+      box-shadow $transicion-lenta;
+
+    // CURSOR SOBRE LA TARJETA
+
+    &:hover {
+      transform: translateY($desplazamiento-tarjeta);
+      border-color: $color-acento;
+      box-shadow: $sombra-tarjeta-hover;
+    }
+
+    // TARJETA CON ELEMENTO INTERNO ENFOCADO
+
+    &:focus-within {
+      border-color: $color-acento;
+      box-shadow: $sombra-tarjeta-foco;
+    }
+
+    // TITULOS DE LAS TARJETAS
+
+    h3 {
+      text-align: center;
+      line-height: 1.35;
+      margin-bottom: 0;
+    }
+  }
+
+  // IMAGENES Y DESCRIPCIONES
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-xs;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: $radio-medio;
+  }
+
+  // LISTAS DE FUNCIONALIDADES
+
+  article ul {
+    padding-left: $espaciado-lg;
+  }
+}
+
+// TARJETAS DE VALORES Y METODOLOGIA
+
+.grilla-metodologia {
+  li::marker {
+    color: $color-acento;
+    font-weight: $peso-semibold;
+  }
+}
+
+.grilla-valores article,
+.grilla-metodologia li {
+  min-width: 0;
+  padding: $espaciado-md;
+  background-color: $color-tarjeta;
+
+  @include borde;
+
+  border-radius: $radio-tarjeta;
+}
+
+// TITULOS Y PARRAFOS DE VALORES Y METODOLOGIA
+
+.grilla-valores,
+.grilla-metodologia {
+  h3 {
+    color: $color-acento;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}

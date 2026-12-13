@@ -1,0 +1,125 @@
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+// VENTANAS MODALES
+
+.modal-proyecto {
+  // CONTENEDOR PRINCIPAL
+
+  .modal-content {
+    background-color: $color-superficie;
+    color: $color-principal;
+
+    @include borde;
+
+    border-radius: $radio-grande;
+  }
+
+  // ENCABEZADO Y PIE DEL MODAL
+
+  .modal-header,
+  .modal-footer {
+    border-color: $color-borde;
+    padding: $espaciado-intermedio;
+  }
+
+  // TITULO
+
+  .modal-title {
+    color: $color-acento;
+  }
+
+  // CONTENIDO DEL MODAL
+
+  .modal-body {
+    padding: $espaciado-lg;
+
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: $espaciado-md;
+    }
+
+    ul {
+      padding-left: $espaciado-lg;
+    }
+
+    li {
+      margin-bottom: $espaciado-sm;
+    }
+  }
+
+  // BOTON DE CIERRE DEL MODAL
+
+  .btn-secondary {
+    background-color: $color-tarjeta;
+    color: $color-principal;
+
+    @include borde;
+
+    border-radius: $radio-medio;
+    font-weight: $peso-medio;
+
+    transition:
+      background-color $transicion-normal,
+      color $transicion-normal,
+      border-color $transicion-normal,
+      transform $transicion-rapida;
+
+    // CURSOR SOBRE EL BOTON
+
+    &:hover {
+      background-color: $color-acento;
+      color: $color-fondo;
+      border-color: $color-acento;
+    }
+
+    // BOTON CON FOCO
+
+    &:focus {
+      background-color: $color-tarjeta;
+      color: $color-acento;
+      border-color: $color-acento;
+      box-shadow: none;
+
+      @include foco(3px);
+    }
+
+    // BOTON PRESIONADO
+
+    &:active {
+      background-color: $color-acento;
+      color: $color-fondo;
+      border-color: $color-acento;
+      transform: scale($escala-presionado);
+    }
+  }
+
+  // ICONO DE CIERRE DEL MODAL
+
+  .btn-close {
+    opacity: 0.7;
+    border-radius: $radio-pequeno;
+
+    transition:
+      opacity $transicion-normal,
+      background-color $transicion-normal,
+      transform $transicion-media;
+
+    &:hover {
+      opacity: 1;
+      background-color: $color-tarjeta;
+      transform: scale($escala-hover);
+    }
+
+    &:focus {
+      opacity: 1;
+      box-shadow: none;
+
+      @include foco(3px);
+    }
+
+    &:active {
+      transform: scale($escala-activo);
+    }
+  }
+}
