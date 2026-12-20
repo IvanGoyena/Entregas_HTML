@@ -37,3 +37,19 @@
     @content;
   }
 }
+
+// ELEVACION INTERACTIVA
+
+@mixin elevacion(
+  $distancia: $desplazamiento-tarjeta,
+  $duracion: $transicion-lenta
+) {
+  transition:
+    transform $duracion,
+    border-color $duracion,
+    box-shadow $duracion;
+
+  &:hover {
+    transform: translateY($distancia);
+  }
+}

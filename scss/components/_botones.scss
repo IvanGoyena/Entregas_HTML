@@ -1,6 +1,13 @@
 @use "../utilities/variables" as *;
 @use "../utilities/mixins" as *;
 
+// ANIMACION DE REFLEJO
+
+@keyframes reflejo-boton {
+  from { left: -50%; }
+  to { left: 120%; }
+}
+
 // BOTONES DE FUNCIONALIDADES
 
 .boton-funcionalidades {
@@ -131,6 +138,48 @@
       background-color: $color-tarjeta;
       color: $color-acento;
       border-color: $color-acento;
+    }
+  }
+}
+
+// EFECTO DE REFLEJO EN BOTONES
+
+.boton-funcionalidades,
+.pagina-servicios .boton-consulta,
+.acciones-comerciales .boton-comercial {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -50%;
+    width: $ancho-reflejo;
+    background: linear-gradient(90deg, transparent, $color-reflejo, transparent);
+    transform: skewX($inclinacion-reflejo);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    animation: reflejo-boton $animacion-reflejo both;
+  }
+}
+
+// ACCESIBILIDAD
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-funcionalidades,
+  .pagina-servicios .boton-consulta,
+  .acciones-comerciales .boton-comercial {
+    &:hover::after,
+    &:focus-visible::after {
+      animation: none;
+      opacity: 0;
     }
   }
 }

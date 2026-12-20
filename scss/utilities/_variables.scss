@@ -29,11 +29,13 @@ $texto-h3: 1.25rem;
 
 // ESPACIADOS
 
-$espaciado-xs: 0.5rem;
-$espaciado-sm: 0.75rem;
-$espaciado-md: 1rem;
-$espaciado-lg: 1.5rem;
-$espaciado-xl: 2rem;
+$espaciado-base: 0.25rem;
+
+$espaciado-xs: $espaciado-base * 2;
+$espaciado-sm: $espaciado-base * 3;
+$espaciado-md: $espaciado-base * 4;
+$espaciado-lg: $espaciado-base * 6;
+$espaciado-xl: $espaciado-base * 8;
 
 // BORDES
 
@@ -60,7 +62,7 @@ $color-negro: #000000;
 
 // ESPACIADOS COMPLEMENTARIOS
 
-$espaciado-intermedio: 1.25rem;
+$espaciado-intermedio: $espaciado-base * 5;
 
 // TRANSICIONES COMPLEMENTARIAS
 
@@ -83,7 +85,7 @@ $transicion-media: 0.2s ease;
 
 // ESPACIADOS Y BORDES COMPLEMENTARIOS
 
-$espaciado-xxs: 0.25rem;
+$espaciado-xxs: $espaciado-base;
 $espaciado-galeria: 0.65rem;
 $radio-circular: 50%;
 
@@ -110,3 +112,15 @@ $sombra-campo-foco: 0 0 0 0.2rem rgba($color-acento, 0.2);
 // VARIABLES DE TABLAS
 
 $ancho-minimo-tabla: 36rem;
+
+// ANIMACIONES DE NAVEGACION
+
+$animacion-nav: 0.3s ease-out;
+$grosor-linea-nav: 2px;
+
+// ANIMACIONES DE BOTONES
+
+$animacion-reflejo: 0.65s ease-out;
+$ancho-reflejo: 35%;
+$inclinacion-reflejo: -20deg;
+$color-reflejo: rgba($color-principal, 0.35);
