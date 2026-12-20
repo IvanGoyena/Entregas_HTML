@@ -1,31 +1,34 @@
 @use "../utilities/variables" as *;
 @use "../utilities/mixins" as *;
 
+// ESTRUCTURA COMUN DE TARJETAS
+
+%tarjeta-base {
+  min-width: 0;
+  background-color: $color-tarjeta;
+
+  @include borde;
+
+  border-radius: $radio-tarjeta;
+}
+
 // TARJETAS DE SOLUCIONES
 
 .seccion-soluciones {
   article {
+    @extend %tarjeta-base;
+
     display: flex;
     flex-direction: column;
-    min-width: 0;
     gap: $espaciado-md;
     padding: $espaciado-intermedio;
-    background-color: $color-tarjeta;
-
-    @include borde;
-
-    border-radius: $radio-tarjeta;
     box-shadow: $sombra-tarjeta;
 
-    transition:
-      transform $transicion-lenta,
-      border-color $transicion-lenta,
-      box-shadow $transicion-lenta;
+    @include elevacion($desplazamiento-tarjeta, $transicion-lenta);
 
     // CURSOR SOBRE LA TARJETA
 
     &:hover {
-      transform: translateY($desplazamiento-tarjeta);
       border-color: $color-acento;
       box-shadow: $sombra-tarjeta-hover;
     }
@@ -78,13 +81,9 @@
 
 .grilla-valores article,
 .grilla-metodologia li {
-  min-width: 0;
+  @extend %tarjeta-base;
+
   padding: $espaciado-md;
-  background-color: $color-tarjeta;
-
-  @include borde;
-
-  border-radius: $radio-tarjeta;
 }
 
 // TITULOS Y PARRAFOS DE VALORES Y METODOLOGIA

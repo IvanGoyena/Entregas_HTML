@@ -449,20 +449,26 @@ img {
   border-color: #30ddd0;
 }
 
-.seccion-soluciones article {
-  display: flex;
-  flex-direction: column;
+.grilla-valores article,
+.grilla-metodologia li, .seccion-soluciones article {
   min-width: 0;
-  gap: 1rem;
-  padding: 1.25rem;
   background-color: #16364d;
   border: 1px solid #24465b;
   border-radius: 0.65rem;
+}
+
+.seccion-soluciones article {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .seccion-soluciones article:hover {
   transform: translateY(-5px);
+}
+.seccion-soluciones article:hover {
   border-color: #30ddd0;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
@@ -496,11 +502,7 @@ img {
 
 .grilla-valores article,
 .grilla-metodologia li {
-  min-width: 0;
   padding: 1rem;
-  background-color: #16364d;
-  border: 1px solid #24465b;
-  border-radius: 0.65rem;
 }
 
 .grilla-valores h3,
