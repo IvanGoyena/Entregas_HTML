@@ -54,6 +54,14 @@ img {
   height: auto;
 }
 
+@keyframes linea-navegacion {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
 .encabezado-principal .navbar {
   width: 100%;
   padding: 0;
@@ -75,10 +83,30 @@ img {
   font-size: 1rem;
   font-weight: 500;
   border-radius: 0.35rem;
+  position: relative;
   transition: color 0.25s ease, background-color 0.25s ease, transform 0.15s ease;
+}
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0.5rem;
+  right: 0.5rem;
+  height: 2px;
+  background-color: #30ddd0;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.navbar .nav-link:hover::after, .navbar .nav-link:focus-visible::after {
+  animation: linea-navegacion 0.3s ease-out both;
 }
 .navbar .nav-link.active {
   color: #30ddd0;
+}
+.navbar .nav-link.active::after {
+  transform: scaleX(1);
+  animation: none;
 }
 .navbar .nav-link:hover {
   color: #30ddd0;
@@ -111,6 +139,12 @@ img {
   transform: scale(0.95);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-link:hover::after, .navbar .nav-link:focus-visible::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
 .contenido-inicio {
   display: grid;
   grid-template-columns: 1fr;
@@ -360,6 +394,14 @@ img {
   transform: scale(0.9);
 }
 
+@keyframes reflejo-boton {
+  from {
+    left: -50%;
+  }
+  to {
+    left: 120%;
+  }
+}
 .boton-funcionalidades {
   width: 100%;
   margin-top: auto;
@@ -449,6 +491,45 @@ img {
   border-color: #30ddd0;
 }
 
+.boton-funcionalidades,
+.pagina-servicios .boton-consulta,
+.acciones-comerciales .boton-comercial {
+  position: relative;
+  overflow: hidden;
+}
+.boton-funcionalidades::after,
+.pagina-servicios .boton-consulta::after,
+.acciones-comerciales .boton-comercial::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -50%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  opacity: 0;
+}
+.boton-funcionalidades:hover::after, .boton-funcionalidades:focus-visible::after,
+.pagina-servicios .boton-consulta:hover::after,
+.pagina-servicios .boton-consulta:focus-visible::after,
+.acciones-comerciales .boton-comercial:hover::after,
+.acciones-comerciales .boton-comercial:focus-visible::after {
+  opacity: 1;
+  animation: reflejo-boton 0.65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-funcionalidades:hover::after, .boton-funcionalidades:focus-visible::after,
+  .pagina-servicios .boton-consulta:hover::after,
+  .pagina-servicios .boton-consulta:focus-visible::after,
+  .acciones-comerciales .boton-comercial:hover::after,
+  .acciones-comerciales .boton-comercial:focus-visible::after {
+    animation: none;
+    opacity: 0;
+  }
+}
 .grilla-valores article,
 .grilla-metodologia li, .seccion-soluciones article {
   min-width: 0;

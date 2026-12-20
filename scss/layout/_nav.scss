@@ -1,5 +1,12 @@
 @use "../utilities/variables" as *;
 
+// ANIMACION DE NAVEGACION
+
+@keyframes linea-navegacion {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 // NAVBAR DE BOOTSTRAP
 
 .encabezado-principal {
@@ -33,16 +40,42 @@
     font-size: $texto-normal;
     font-weight: $peso-medio;
     border-radius: $radio-pequeno;
+    position: relative;
 
     transition:
       color $transicion-normal,
       background-color $transicion-normal,
       transform $transicion-rapida;
 
+    // LINEA DECORATIVA
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: $espaciado-xs;
+      right: $espaciado-xs;
+      height: $grosor-linea-nav;
+      background-color: $color-acento;
+      transform: scaleX(0);
+      transform-origin: left;
+      pointer-events: none;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      animation: linea-navegacion $animacion-nav both;
+    }
+
     // PAGINA SELECCIONADA
 
     &.active {
       color: $color-acento;
+
+      &::after {
+        transform: scaleX(1);
+        animation: none;
+      }
     }
 
     // CURSOR SOBRE EL ENLACE
@@ -92,6 +125,18 @@
 
     &:active {
       transform: scale(0.95);
+    }
+  }
+}
+
+// ACCESIBILIDAD
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-link {
+    &:hover::after,
+    &:focus-visible::after {
+      animation: none;
+      transform: scaleX(1);
     }
   }
 }

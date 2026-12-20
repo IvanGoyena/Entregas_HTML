@@ -112,3 +112,15 @@ $sombra-campo-foco: 0 0 0 0.2rem rgba($color-acento, 0.2);
 // VARIABLES DE TABLAS
 
 $ancho-minimo-tabla: 36rem;
+
+// ANIMACIONES DE NAVEGACION
+
+$animacion-nav: 0.3s ease-out;
+$grosor-linea-nav: 2px;
+
+// ANIMACIONES DE BOTONES
+
+$animacion-reflejo: 0.65s ease-out;
+$ancho-reflejo: 35%;
+$inclinacion-reflejo: -20deg;
+$color-reflejo: rgba($color-principal, 0.35);
