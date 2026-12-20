@@ -35,6 +35,7 @@ procesos logísticos mediante un sistema WMS.
 - CSS Grid.
 - Flexbox.
 - Bootstrap 5.3.3 mediante CDN.
+- AOS (Animate On Scroll) 2.3.1 mediante CDN.
 - Diseño responsive y metodología Mobile First.
 - Node.js y NPM.
 - Git, GitHub y GitHub Pages.
@@ -67,6 +68,62 @@ el diseño visual del sitio.
 
 El archivo main.scss funciona como único punto de entrada
 para la compilación.
+
+## SCSS avanzado
+
+La arquitectura modular se complementa con herramientas avanzadas de Sass:
+
+- **Mixins con parámetros:** reutilización de reglas configurables,
+  como la elevación de tarjetas y los estados de foco.
+- **Selectores placeholder y @extend:** las tarjetas de soluciones,
+  valores y metodología comparten la estructura definida en
+  `%tarjeta-base`, evitando duplicaciones.
+- **Operadores:** cálculo de espaciados a partir de una unidad base.
+- **Media queries reutilizables:** mixins para los puntos de quiebre
+  de tablet y escritorio.
+
+Los estilos nuevos se integran en los partials existentes,
+conservando `main.scss` como único punto de entrada.
+
+## Animaciones e interactividad
+
+Las animaciones acompañan las interacciones sin modificar la estructura
+ni la identidad visual del sitio.
+
+### Animaciones nativas
+
+- **Navegación:** aparición de una línea de acento mediante
+  `@keyframes linea-navegacion`.
+- **Botones:** efecto de reflejo mediante `@keyframes reflejo-boton`.
+- **Tarjetas y controles:** transiciones y transformaciones
+  asociadas a estados interactivos como `:hover`, `:focus`
+  y `:active`.
+
+### Animaciones con AOS
+
+La librería se incorpora mediante CDN solamente en las páginas
+donde se utiliza, con efectos sobre las imágenes de las tarjetas:
+
+| Página | Efecto |
+| ------ | ------ |
+| Inicio | `fade-up` |
+| Proyectos | `zoom-in` |
+| Servicios | `flip-left` |
+
+Las animaciones se ejecutan al ingresar en el área visible y
+utilizan demoras escalonadas para acompañar la presentación
+del contenido. La configuración `once: true` evita que se
+repitan al volver a recorrer la página.
+
+Las páginas Sobre el proyecto y Contacto conservan sus estados
+interactivos sin incorporar AOS.
+
+### Accesibilidad
+
+Las animaciones nativas de navegación y reflejo, así como AOS,
+contemplan la preferencia del usuario por reducir el movimiento
+(`prefers-reduced-motion`). Se mantienen los indicadores de foco
+para la navegación mediante teclado.
 
 ## Arquitectura del proyecto
 
@@ -140,6 +197,16 @@ la distribución del contenido a diferentes resoluciones.
 Se utilizan CSS Grid, Flexbox y los componentes responsivos
 de Bootstrap para organizar el contenido.
 
+Se verificaron las cinco páginas en Chromium entre 375 y 1400 px,
+incluidos los puntos de quiebre de 768 y 1024 px. Las comprobaciones
+de ancho no detectaron desbordamientos horizontales de la página.
+
+La tabla comparativa de servicios permite desplazamiento horizontal
+dentro de su propio contenedor cuando el ancho disponible es insuficiente.
+También se comprobó el funcionamiento del menú hamburguesa, el carrusel,
+los modales de proyectos, las animaciones AOS y la validación de campos
+obligatorios del formulario de contacto.
+
 ## Instalación y ejecución local
 
 ### 1. Clonar el repositorio
@@ -160,13 +227,13 @@ npm install -g sass
 ### 3. Compilar SCSS
 
 ```bash
-sass scss/main.scss:styles/styles.css
+npm run build
 ```
 
 ### 4. Activar la compilación automática
 
 ```bash
-sass --watch scss/main.scss:styles/styles.css
+npm run watch
 ```
 
 Este comando permite actualizar automáticamente el CSS
@@ -177,8 +244,8 @@ cada vez que se modifica un archivo SCSS.
 Abrir index.html en el navegador o utilizar la extensión
 Live Server de Visual Studio Code.
 
-Se requiere conexión a internet para cargar Bootstrap
-y los recursos externos.
+Se requiere conexión a internet para cargar Bootstrap, AOS,
+Google Fonts y los demás recursos externos.
 
 ## Zero CSS Manual
 
@@ -200,6 +267,10 @@ mediante commits descriptivos:
 3. Migración de componentes y personalizaciones de Bootstrap.
 4. Validación final, limpieza y actualización de documentación.
 
+Posteriormente se incorporaron las correcciones de tipografía y scripts,
+las herramientas avanzadas de Sass, las animaciones nativas y la librería
+AOS mediante commits descriptivos en una rama de trabajo dedicada.
+
 El repositorio utiliza Git para el control de versiones
 y GitHub Pages para la publicación del sitio.
 
@@ -208,7 +279,8 @@ y GitHub Pages para la publicación del sitio.
 Aplicar los conocimientos adquiridos durante el curso
 de Desarrollo Web de Coderhouse, implementando una
 arquitectura de estilos modular, organizada, reutilizable
-y escalable mediante Sass.
+y escalable mediante Sass, con componentes interactivos,
+animaciones y un diseño adaptable a diferentes dispositivos.
 
 ## Autor
 
